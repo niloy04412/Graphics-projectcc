@@ -1,5 +1,6 @@
 #include <GL/glut.h>
 #include<iostream>
+#include<cmath>
 using namespace std;
 
 const float M_PI = 3.1415926f;
@@ -37,8 +38,8 @@ void drawOrbitLines() {
         for (int i = 0; i < 8; ++i) {
             glBegin(GL_LINE_LOOP);
             for (int j = 0; j < 360; j += 5) {
-                float x = cos(j * M_PI / 180) * distances[i];
-                float y = sin(j * M_PI / 180) * distances[i];
+                float x = std::cos(j * M_PI / 180) * distances[i];
+                float y = std::sin(j * M_PI / 180) * distances[i];
                 glVertex3f(x, y, 0.0f);
             }
             glEnd();
